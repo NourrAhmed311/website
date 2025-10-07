@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Reminder 💧</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fff1eb, #ace0f9);
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #0c4a6e;
+      margin-bottom: 20px;
+    }
+
+    .task {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin: 15px auto;
+      width: 300px;
+      transition: 0.2s;
+    }
+
+    .task.done {
+      background: #caffbf;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #0284c7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #0369a1;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #333;
+    }
+  </style>
+
+
+</head>
+<body>
+
+   <h1>💧 Daily Health Reminder 💪</h1>
+  <p>Let’s complete today’s healthy habits! 🌿</p>
+
+  <div class="task" id="water">
+    <h2>Drink 8 cups of water 💧</h2>
+    <button onclick="markDone('water')">✔ Done</button>
+  </div>
+
+  <div class="task" id="walk">
+    <h2>Go for a 15-min walk 🚶‍♀</h2>
+    <button onclick="markDone('walk')">✔ Done</button>
+  </div>
+
+  <div class="task" id="sleep">
+    <h2>Go to bed early 😴</h2>
+    <button onclick="markDone('sleep')">✔ Done</button>
+  </div>
+
+  <div class="task" id="veggies">
+    <h2>Eat fruits or vegetables 🥦🍎</h2>
+    <button onclick="markDone('veggies')">✔ Done</button>
+  </div>
+
+  <footer>💚 Small habits = Big changes!</footer>
+  <script>
+    const tasks = ["water", "walk", "sleep", "veggies"];
+
+    window.onload = () => {
+      alert("Let's go, champ! Time to start your healthy day! 💪");
+     
+      tasks.forEach(task => {
+        const saved = localStorage.getItem(task);
+        if (saved === "done") {
+          document.getElementById(task).classList.add("done");
+        }
+      });
+    };
+
+    function markDone(id) {
+      const task = document.getElementById(id);
+      task.classList.toggle("done");
+
+    
+      if (task.classList.contains("done")) {
+        localStorage.setItem(id, "done");
+      } else {
+        localStorage.removeItem(id);
+      }
+
+      checkAllDone();
+    }
+
+    
+    function checkAllDone() {
+      const allDone = tasks.every(task =>
+        document.getElementById(task).classList.contains("done")
+      );
+      if (allDone) {
+        alert("🎉 Congratulations! You finished all your healthy tasks today! 👏");
+      }
+    }
+  </script>
+
+</body>
+</html>
